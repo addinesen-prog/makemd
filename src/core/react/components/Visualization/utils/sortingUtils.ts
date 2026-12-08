@@ -151,7 +151,7 @@ export const sortUniqueValues = (values: string[], fieldDefinition?: any): strin
  * Extract unique values from data and sort them intelligently
  */
 export const getUniqueSortedValues = (data: any[], field: string, fieldDefinition?: any): string[] => {
-  const values = data.map(d => String(d[field] || ''));
+  const values = data.map(d => String(d[field] ?? ''));
   const uniqueValues = Array.from(new Set(values));
   return sortUniqueValues(uniqueValues, fieldDefinition);
 };
